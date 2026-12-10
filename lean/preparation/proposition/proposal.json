@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of natural numbers $2\\le m<n$ and every integer $2\\le\\ell\\le m^2$, does",
+      "id": "rectangular-domain",
+      "lean_fragment": "∀ (m n ℓ : ℕ), 2 ≤ m → m < n → 2 ≤ ℓ → ℓ ≤ m ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one.",
+      "id": "density",
+      "lean_fragment": "ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A separable density matrix is a finite convex combination of products $\\sigma_A\\otimes\\sigma_B$ of local density matrices.",
+      "id": "separable",
+      "lean_fragment": "    (∀ i, 0 ≤ p i) ∧\n    (∑ i, p i = 1) ∧\n    (∀ i, LiPoonSzeRealignment.IsDensity (σ i) ∧ LiPoonSzeRealignment.IsDensity (τ i)) ∧\n    ρ = ∑ i, (p i : ℂ) • (σ i ⊗ₖ τ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define realignment by $R(\\rho)_{(i,j),(a,b)}=\\rho_{(i,a),(j,b)}$.",
+      "id": "realignment",
+      "lean_fragment": "    Matrix (Fin m × Fin m) (Fin n × Fin n) ℂ :=\n  fun (i, j) (a, b) => ρ (i, a) (j, b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an $m^2$ by $n^2$ realigned matrix $A$, let $s(A)=(s_1,\\ldots,s_{m^2})$ be its singular values in decreasing order, with zeros included and multiplicities counted. Its trace norm is $\\lVert A\\rVert_1=\\sum_{i=1}^{m^2}s_i$.",
+      "id": "trace-norm-and-singular-values",
+      "lean_fragment": "  RCLike.re (CFC.sqrt (A.conjTranspose * A)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The objective is\n$$\nf_\\ell(s)=\\sum_{1\\le i_1<\\cdots<i_\\ell\\le m^2}s_{i_1}\\cdots s_{i_\\ell}.\n$$",
+      "id": "elementary-symmetric-objective",
+      "lean_fragment": "  let values : Fin (Fintype.card ι) → ℝ := fun i =>\n    A.conjTranspose.toEuclideanLin.singularValues i\n  (Finset.univ.val.map values).esymm ℓ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for each such $m,n,\\ell$, is there a density matrix $\\rho$ with $\\lVert R(\\rho)\\rVert_1\\le 1$ and a real number $c$ such that $f_\\ell(s(R(\\sigma)))\\le c$ for every separable density matrix $\\sigma$ and $c<f_\\ell(s(R(\\rho)))$?",
+      "id": "strict-comparison",
+      "lean_fragment": "    ∃ ρ : LiPoonSzeRealignment.State m n,\n      LiPoonSzeRealignment.IsDensity ρ ∧\n      LiPoonSzeRealignment.traceNorm (LiPoonSzeRealignment.realign ρ) ≤ 1 ∧\n      ∃ c : ℝ,\n        (∀ σ : LiPoonSzeRealignment.State m n, LiPoonSzeRealignment.IsSeparable σ →\n          LiPoonSzeRealignment.esymmSV ℓ (LiPoonSzeRealignment.realign σ) ≤ c) ∧\n        c < LiPoonSzeRealignment.esymmSV ℓ (LiPoonSzeRealignment.realign ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7aabf4e345a1c15a8a13c17861fb79bc93a56a3a",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the comparison of attained maxima by an admissible density matrix and a single real bound on all separable density matrices for each dimension pair and order. This representation retains the exact feasible sets and strict inequality.",
+      "credit": "Li, Poon and Sze explicitly state P2 in their 2011 paper, attribute P1 and P2 to Lupo, Aniello and Scardicchio (2008), and prove equal-dimensional equality in Theorem 2.4. Trureturing records a full rectangular proof at LiPoonSzeP2.result, combining the cited covariance estimate and density constructions with the supported interpolation.",
+      "motivation": "Elementary symmetric functions of realignment singular values can yield entanglement tests beyond the CCNR trace-norm criterion. A strict gap for every rectangular dimension and nontrivial order answers the outstanding comparison in P2.",
+      "statement": "Li, Poon and Sze state Problem (P2) as “To determine if $\\widetilde B_\\ell(m,n)>B_\\ell(m,n)$.” They use $m\\le n$ and $1<\\ell\\le m^2$. Theorem 2.4 gives $\\widetilde B_\\ell(m,m)=B_\\ell(m,m)$ when the local dimensions are equal.\n\nFor every pair of natural numbers $2\\le m<n$ and every integer $2\\le\\ell\\le m^2$, does\n$$\n\\widetilde B_\\ell(m,n)>B_\\ell(m,n)\n$$\nhold? Here $B_\\ell(m,n)$ is the maximum of $f_\\ell$ on the realignment singular values of separable density matrices on $\\mathbb C^m\\otimes\\mathbb C^n$, and $\\widetilde B_\\ell(m,n)$ is the corresponding maximum over all density matrices whose realignment has trace norm at most $1$.\n\nEquivalently, for each such $m,n,\\ell$, is there a density matrix $\\rho$ with $\\lVert R(\\rho)\\rVert_1\\le 1$ and a real number $c$ such that $f_\\ell(s(R(\\sigma)))\\le c$ for every separable density matrix $\\sigma$ and $c<f_\\ell(s(R(\\rho)))$?",
+      "title": "Strict gaps between elementary symmetric realignment bounds (Li–Poon–Sze Problem P2)"
+    },
+    "zh": {
+      "contribution": "将两个可取到的最大值严格比较等价地表达为一个满足迹范数约束的密度矩阵见证，以及对每个可分态目标值成立的实数统一上界。完整保留原文的定义域、可行集合和严格不等式。",
+      "credit": "Li、Poon 与 Sze 在 2011 年论文第 4 页明确重述 P2，将 P1、P2 归于 Lupo、Aniello 与 Scardicchio（2008 年），并在定理 2.4 证明等维情形。Trureturing 的固定声明 LiPoonSzeP2.result 给出矩形情形的完整证明，使用已发表的协方差估计和密度矩阵构造，并补充过渡维数的构造。",
+      "motivation": "重排奇异值的初等对称函数可能在重排迹范数判据之外检出纠缠。对不等局部维数的每个非平凡阶数判定两界是否严格分离，正是问题 P2 尚待回答的范围。",
+      "statement": "Li、Poon 与 Sze 在问题 (P2) 中问：“判定是否有 $\\widetilde B_\\ell(m,n)>B_\\ell(m,n)$。”原文采用 $m\\le n$ 和 $1<\\ell\\le m^2$ 的约定。定理 2.4 给出局部维数相等时的等式 $\\widetilde B_\\ell(m,m)=B_\\ell(m,m)$。\n\n对任意满足 $2\\le m<n$ 的自然数 $m,n$ 和满足 $2\\le\\ell\\le m^2$ 的整数 $\\ell$，是否都有\n$$\n\\widetilde B_\\ell(m,n)>B_\\ell(m,n)\\,?\n$$\n这里，$B_\\ell(m,n)$ 是在 $\\mathbb C^m\\otimes\\mathbb C^n$ 上对可分密度矩阵的重排奇异值计算 $f_\\ell$ 所得的最大值。$\\widetilde B_\\ell(m,n)$ 是在同一空间上对重排迹范数不超过 $1$ 的所有密度矩阵计算的相应最大值。\n\n等价地，对每组这样的 $m,n,\\ell$，是否存在密度矩阵 $\\rho$ 和实数 $c$，使得 $\\lVert R(\\rho)\\rVert_1\\le 1$，每个可分密度矩阵 $\\sigma$ 都满足 $f_\\ell(s(R(\\sigma)))\\le c$，且 $c<f_\\ell(s(R(\\rho)))$？",
+      "title": "重排奇异值初等对称函数界的严格差距（Li–Poon–Sze 问题 P2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-202319-30C4-StrictRectangularRealignmentGaps",
+  "review_scope": {
+    "boundary_cases": "No admissible order exists for m=1. The equal-dimension case was settled in the source. Orders 2 and m² and all n>m are included.",
+    "correspondence": {
+      "conclusion": "For each such triple an admissible density matrix has an objective value strictly exceeding a uniform real upper bound on every separable state.",
+      "correspondence": "Both source maxima exist by compactness and continuity. Choosing a maximizing witness and the separable maximum as c gives the witness formulation from a strict gap, and any witness gives the gap by the chain of inequalities.",
+      "definitions": "Density is positive semidefinite with trace one, separability is a finite convex combination of product densities, and realignment is the block vectorization. The trace norm and multiset elementary symmetric function retain the complete row singular values.",
+      "hypotheses": "The local dimensions are natural numbers with 2 ≤ m < n. The order is a natural number satisfying 2 ≤ ℓ ≤ m², the integer form of the source interval.",
+      "reviewer": "site-review-xTg8uyDE_ped-7S6BXDwOeEimPzCdcT_S4ste6b8ZuI",
+      "scope": "P2 in the unequal-dimensional case is retained in full. Equal dimensions have equality by Theorem 2.4. P1 independently asks for the exact two maxima and has unresolved cases.",
+      "source_statement": "A note on the realignment criterion, arXiv:1103.2499v2, Section 1, pages 2–4, states P2 and defines its two maxima. Theorem 2.4 and Section 4 delimit its remaining unequal-dimensional case."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib and defines all mathematical predicates and the proposition explicitly. The fixed Trureturing declaration provides a candidate proof via definitional unfolding, with compilation and comparator verification delegated to topic CI.",
+    "domains": "Finite complex matrices in standard product bases, indexed by Fin m × Fin n, are the exact bipartite state spaces. The realignment is of size m² by n².",
+    "nonvacuity": "For example dimensions 2 and 3 admit order 2. A pure product density belongs to both feasible sets, and compactness and continuity give their attained maxima.",
+    "preparer": "site-publication-7aabf4e345a1c15a8a13c17861fb79bc93a56a3a",
+    "reviewer": "site-review-xTg8uyDE_ped-7S6BXDwOeEimPzCdcT_S4ste6b8ZuI",
+    "source_sha256": "298ff938878b3914a81236ef29f4f7fe0720715d66ce8328d69f28f49198eeba",
+    "target_digest": "78a7f88bebddf424e35b9e33d5c4ad3fca90f98deed67cbefc04e653b4151968"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chi-Kwong Li",
+      "Yiu-Tung Poon",
+      "Nung-Sing Sze"
+    ],
+    "locator": "A note on the realignment criterion, arXiv:1103.2499v2, Section 1, p. 4, Problem (P2), and Section 4, p. 10, unequal local dimensions.",
+    "path": "README.md",
+    "prior_credit": "Li, Poon and Sze state P2, attribute it to Lupo, Aniello and Scardicchio, and prove equality in the equal-dimensional case in Theorem 2.4. The fixed Trureturing proof uses the covariance estimate credited to Peled, Te’eni, Carmi and Cohen and the density-matrix constructions of Li, Poon and Sze to prove the remaining strict gap, including the range near the cubic dimension threshold.",
+    "revision": "7aabf4e345a1c15a8a13c17861fb79bc93a56a3a",
+    "sha256": "298ff938878b3914a81236ef29f4f7fe0720715d66ce8328d69f28f49198eeba"
+  },
+  "source_digest": "298ff938878b3914a81236ef29f4f7fe0720715d66ce8328d69f28f49198eeba",
+  "sources": {
+    "README.md": {
+      "sha256": "298ff938878b3914a81236ef29f4f7fe0720715d66ce8328d69f28f49198eeba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Kronecker MatrixOrder\n\nabbrev LiPoonSzeRealignment.State (m n : ℕ) :=\n  Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ\n\ndef LiPoonSzeRealignment.IsDensity {ι : Type*} [Fintype ι] (ρ : Matrix ι ι ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\ndef LiPoonSzeRealignment.IsSeparable {m n : ℕ} (ρ : LiPoonSzeRealignment.State m n) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → Matrix (Fin m) (Fin m) ℂ)\n      (τ : Fin k → Matrix (Fin n) (Fin n) ℂ),\n    (∀ i, 0 ≤ p i) ∧\n    (∑ i, p i = 1) ∧\n    (∀ i, LiPoonSzeRealignment.IsDensity (σ i) ∧ LiPoonSzeRealignment.IsDensity (τ i)) ∧\n    ρ = ∑ i, (p i : ℂ) • (σ i ⊗ₖ τ i)\n\ndef LiPoonSzeRealignment.realign {m n : ℕ} (ρ : LiPoonSzeRealignment.State m n) :\n    Matrix (Fin m × Fin m) (Fin n × Fin n) ℂ :=\n  fun (i, j) (a, b) => ρ (i, a) (j, b)\n\nnoncomputable def LiPoonSzeRealignment.traceNorm {ι κ : Type*} [Fintype ι] [Fintype κ]\n    (A : Matrix ι κ ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt (A.conjTranspose * A)).trace\n\n/-- The elementary symmetric function of the row-side singular values, counting zeros. -/\nnoncomputable def LiPoonSzeRealignment.esymmSV {ι κ : Type*} [Fintype ι] [Fintype κ]\n    [DecidableEq ι] [DecidableEq κ] (ℓ : ℕ) (A : Matrix ι κ ℂ) : ℝ :=\n  let values : Fin (Fintype.card ι) → ℝ := fun i =>\n    A.conjTranspose.toEuclideanLin.singularValues i\n  (Finset.univ.val.map values).esymm ℓ\n\n/-- A strict gap between the two attained maxima is equivalent to this separation by a real bound. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n ℓ : ℕ), 2 ≤ m → m < n → 2 ≤ ℓ → ℓ ≤ m ^ 2 →\n    ∃ ρ : LiPoonSzeRealignment.State m n,\n      LiPoonSzeRealignment.IsDensity ρ ∧\n      LiPoonSzeRealignment.traceNorm (LiPoonSzeRealignment.realign ρ) ≤ 1 ∧\n      ∃ c : ℝ,\n        (∀ σ : LiPoonSzeRealignment.State m n, LiPoonSzeRealignment.IsSeparable σ →\n          LiPoonSzeRealignment.esymmSV ℓ (LiPoonSzeRealignment.realign σ) ≤ c) ∧\n        c < LiPoonSzeRealignment.esymmSV ℓ (LiPoonSzeRealignment.realign ρ)\n",
+    "state": "preparing",
+    "target_digest": "78a7f88bebddf424e35b9e33d5c4ad3fca90f98deed67cbefc04e653b4151968"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=1 the order interval is empty. At m=n Theorem 2.4 proves equality. Orders two and m squared are both included.",
+      "clause": "rectangular-domain",
+      "conclusion": "For each admissible triple the proposition requires a strict gap between the two maxima.",
+      "definitions": "The parameters m and n are local dimensions, and ℓ is the positive elementary symmetric order.",
+      "dependencies": "The domain follows from Section 1, pages 3–4, and the equal-dimensional theorem on page 6.",
+      "hypotheses": "The source takes m ≤ n and 1 < ℓ ≤ m². The remaining strict case is exactly 2 ≤ m < n and 2 ≤ ℓ ≤ m².",
+      "nonvacuity": "The triple m=2, n=3, ℓ=2 satisfies every displayed parameter condition.",
+      "quantifiers": "All three natural parameters are universally quantified before any witnesses are introduced.",
+      "scope_and_credit": "Section 4, page 10, explicitly leaves unequal dimensions to the strict comparison of P2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient and pure states satisfy the definition whenever their trace equals one.",
+      "clause": "density",
+      "conclusion": "The witness belongs to D(m,n), the density set of the paper on page 2.",
+      "definitions": "The density predicate is the conjunction of matrix positive semidefiniteness and trace exactly one.",
+      "dependencies": "Mathlib Matrix.PosSemidef and trace express the two defining conditions directly.",
+      "hypotheses": "Both properties are required for the admissible witness and each local factor in a separable state.",
+      "nonvacuity": "The projector onto the first product basis vector has positive semidefinite matrix and trace one.",
+      "quantifiers": "Every witness is an actual matrix on the finite complex bipartite product space.",
+      "scope_and_credit": "Li, Poon and Sze introduce D(m,n) and trace-one positive matrices in Section 1, page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights can be removed from a decomposition to obtain the positive weights used on page 2. Empty decompositions cannot sum to one.",
+      "clause": "separable",
+      "conclusion": "Every finite convex combination yields a density matrix and provides precisely the separable set D_s(m,n).",
+      "definitions": "The nonnegative real weights sum to one, the factors are local density matrices and the tensor product is Kronecker multiplication.",
+      "dependencies": "The finite sum and Kronecker product preserve positive semidefiniteness and unit trace for these inputs.",
+      "hypotheses": "For every index both factors must satisfy the density predicate, with weights summing to one exactly.",
+      "nonvacuity": "A single product of local trace-one projectors with weight one exhibits a separable state.",
+      "quantifiers": "The decomposition has an existential finite length and factors and weights for each index.",
+      "scope_and_credit": "The finite product decomposition is the definition of separability in Section 1, page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated or zero matrix entries remain present under this coordinate permutation.",
+      "clause": "realignment",
+      "conclusion": "The result has m squared rows and n squared columns, each row vectorizes a fixed block.",
+      "definitions": "The row pair indexes the first subsystem and the column pair indexes the second subsystem of the original entries.",
+      "dependencies": "The function is defined entrywise, using ordered Fin product types for the two subsystems.",
+      "hypotheses": "The state matrix is indexed by the ordered product of the two standard finite complex bases.",
+      "nonvacuity": "Any product basis projector has a well-defined nonzero realignment with the stated indexing.",
+      "quantifiers": "This definition acts on any state matrix with the given ordered local dimensions.",
+      "scope_and_credit": "The block vectorization on page 2 and worked 2 by 3 example on page 3 give this convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Extra column-Gram zeros do not affect the trace. Row-side zeros and repeated singular values are all represented in the objective.",
+      "clause": "trace-norm-and-singular-values",
+      "conclusion": "The CFC trace expression is the sum of the m² retained values, hence its upper bound of one is the CCNR feasibility condition.",
+      "definitions": "The positive square root of the column Gram matrix has eigenvalues equal to the singular values plus extra zeros in the rectangular case.",
+      "dependencies": "Mathlib CFC.sqrt and Matrix.conjTranspose implement the positive square root of the column Gram. Row singular values are taken from the adjoint in esymmSV.",
+      "hypotheses": "Taking the real part of the trace is consistent with the positive Hermitian square root. The dimension hypothesis m<n ensures the row count is the smaller count.",
+      "nonvacuity": "A normalized pure product state has realignment trace norm one, so the constrained density set is inhabited.",
+      "quantifiers": "The trace norm applies to arbitrary finite complex matrices, and the paper takes the m² singular values of each realignment.",
+      "scope_and_credit": "The paper states the singular-value definition and CCNR upper bound on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ℓ=m² the sum consists of the full product. A zero singular value can make that product zero without removing any index.",
+      "clause": "elementary-symmetric-objective",
+      "conclusion": "The resulting multiset elementary symmetric function agrees with the sum over strictly increasing indices in the paper.",
+      "definitions": "Mapping the complete row-side Fin index multiset preserves multiplicities, including repetitions and zeros, before applying multiset esymm.",
+      "dependencies": "Mathlib singularValues on the adjoint provides the row-side spectrum and Multiset.esymm gives the stated sum.",
+      "hypotheses": "Under m<n the row cardinality is m squared and the hypotheses bound the order between two and the full cardinality.",
+      "nonvacuity": "For the admissible order ℓ=2 and m=2, the list has four positions and the degree-two function is defined.",
+      "quantifiers": "For each choice of ℓ the function sums products over all ℓ-element choices of singular-value positions.",
+      "scope_and_credit": "The elementary symmetric formula is stated on page 3 and depends only on the singular-value multiset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of maxima cannot meet the strict witness clause. The full admissible order interval remains present and individual parameter triples can use distinct witnesses.",
+      "clause": "strict-comparison",
+      "conclusion": "A witness yields B_ℓ ≤ c < f_ℓ(s(R(ρ))) ≤ B̃_ℓ. Conversely, choose a maximizing feasible witness and take c=B_ℓ when the maxima differ strictly.",
+      "definitions": "The feasible density and separable predicates use the original realignment and elementary symmetric function on its complete row spectrum.",
+      "dependencies": "Finite-dimensional compactness and continuity of singular values and elementary symmetric functions ensure attainment. The witness statement uses the explicit frozen definitions.",
+      "hypotheses": "The witness must be positive semidefinite and trace one with trace norm at most one. Every separable state enters the bound universally.",
+      "nonvacuity": "Product states inhabit both sets. Density matrices are compact, separable states form the convex hull of a compact product set, and the trace-norm constraint is closed.",
+      "quantifiers": "For each universally chosen triple there exist one feasible matrix and one real bound which must hold for every separable matrix at that triple.",
+      "scope_and_credit": "P2 is posed on page 4 and its remaining unequal-dimensional case on page 10. The fixed Trureturing result proves this clause with exactly the stated quantifiers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a5a9b4812e057299da6b7106e8d5f8242d153a3d850632727c6c01411daeb0a8",
+  "repository": "lean4human/L4H-20261210-202319-30C4-StrictRectangularRealignmentGaps",
+  "reviewer_operation": "site-review-xTg8uyDE_ped-7S6BXDwOeEimPzCdcT_S4ste6b8ZuI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently checked the fixed 2011 source, Sections 1 and 4 and Theorem 2.4, against the exact frozen README and Target.lean. The source domains, density and separability definitions, block realignment, singular-value multiplicities, norm feasibility, order bounds and strict comparison are all represented by the target. Its existential witness and universal separable bound are equivalent to the comparison of the attained maxima. Section 4 identifies unequal local dimensions as the remaining P2 case. The exact-values question P1 is a separate outstanding question.",
+  "source_digest": "298ff938878b3914a81236ef29f4f7fe0720715d66ce8328d69f28f49198eeba",
+  "target_id": "proposition"
+}
