@@ -24,6 +24,30 @@
           "value": "判定在局部维数不等时，初等对称函数界能否在每个非平凡阶数上检出满足重排迹范数约束的纠缠态。"
         }
       },
+      "review": {
+        "boundary_cases": "No admissible order exists for m=1. The equal-dimension case was settled in the source. Orders 2 and m² and all n>m are included.",
+        "correspondence": {
+          "conclusion": "For each such triple an admissible density matrix has an objective value strictly exceeding a uniform real upper bound on every separable state.",
+          "correspondence": "Both source maxima exist by compactness and continuity. Choosing a maximizing witness and the separable maximum as c gives the witness formulation from a strict gap, and any witness gives the gap by the chain of inequalities.",
+          "definitions": "Density is positive semidefinite with trace one, separability is a finite convex combination of product densities, and realignment is the block vectorization. The trace norm and multiset elementary symmetric function retain the complete row singular values.",
+          "hypotheses": "The local dimensions are natural numbers with 2 ≤ m < n. The order is a natural number satisfying 2 ≤ ℓ ≤ m², the integer form of the source interval.",
+          "reviewer": "site-review-xTg8uyDE_ped-7S6BXDwOeEimPzCdcT_S4ste6b8ZuI",
+          "scope": "P2 in the unequal-dimensional case is retained in full. Equal dimensions have equality by Theorem 2.4. P1 independently asks for the exact two maxima and has unresolved cases.",
+          "source_statement": "A note on the realignment criterion, arXiv:1103.2499v2, Section 1, pages 2–4, states P2 and defines its two maxima. Theorem 2.4 and Section 4 delimit its remaining unequal-dimensional case."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib and defines all mathematical predicates and the proposition explicitly. The fixed Trureturing declaration provides a candidate proof via definitional unfolding, with compilation and comparator verification delegated to topic CI.",
+        "domains": "Finite complex matrices in standard product bases, indexed by Fin m × Fin n, are the exact bipartite state spaces. The realignment is of size m² by n².",
+        "evidence": {
+          "audit_sha256": "d42a32a3d6c5ae1b903765331773bd8d061058676ffcab42757a4dbef08712f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a5a9b4812e057299da6b7106e8d5f8242d153a3d850632727c6c01411daeb0a8"
+        },
+        "nonvacuity": "For example dimensions 2 and 3 admit order 2. A pure product density belongs to both feasible sets, and compactness and continuity give their attained maxima.",
+        "preparer": "site-publication-7aabf4e345a1c15a8a13c17861fb79bc93a56a3a",
+        "reviewer": "site-review-xTg8uyDE_ped-7S6BXDwOeEimPzCdcT_S4ste6b8ZuI",
+        "source_sha256": "298ff938878b3914a81236ef29f4f7fe0720715d66ce8328d69f28f49198eeba",
+        "target_digest": "78a7f88bebddf424e35b9e33d5c4ad3fca90f98deed67cbefc04e653b4151968"
+      },
       "source": {
         "authors": [
           "Chi-Kwong Li",
@@ -36,7 +60,7 @@
         "revision": "7aabf4e345a1c15a8a13c17861fb79bc93a56a3a",
         "sha256": "298ff938878b3914a81236ef29f4f7fe0720715d66ce8328d69f28f49198eeba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78a7f88bebddf424e35b9e33d5c4ad3fca90f98deed67cbefc04e653b4151968"
     }
   }
