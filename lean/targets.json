@@ -33,11 +33,11 @@
         "locator": "A note on the realignment criterion, arXiv:1103.2499v2, Section 1, p. 4, Problem (P2), and Section 4, p. 10, unequal local dimensions.",
         "path": "README.md",
         "prior_credit": "Li, Poon and Sze state P2, attribute it to Lupo, Aniello and Scardicchio, and prove equality in the equal-dimensional case in Theorem 2.4. The fixed Trureturing proof uses the covariance estimate credited to Peled, Te’eni, Carmi and Cohen and the density-matrix constructions of Li, Poon and Sze to prove the remaining strict gap, including the range near the cubic dimension threshold.",
-        "revision": "7aabf4e345a1c15a8a13c17861fb79bc93a56a3a",
-        "sha256": "298ff938878b3914a81236ef29f4f7fe0720715d66ce8328d69f28f49198eeba"
+        "revision": "43363d9308c5a29be0ff8710114c74e5383c66bc",
+        "sha256": "51d2ba54b3039d13400da1fd247311701bca04500d31f12dafe39f6c00a6182a"
       },
       "state": "preparing",
-      "target_digest": "78a7f88bebddf424e35b9e33d5c4ad3fca90f98deed67cbefc04e653b4151968"
+      "target_digest": "8f8aadb2fe1282bac61facc491534e2f6550b3655ffae51e3e4c7a47efcd17e0"
     }
   }
 }
