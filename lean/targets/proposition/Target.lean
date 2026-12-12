@@ -21,8 +21,8 @@ def LiPoonSzeRealignment.realign {m n : ℕ} (ρ : LiPoonSzeRealignment.State m 
   fun (i, j) (a, b) => ρ (i, a) (j, b)
 
 noncomputable def LiPoonSzeRealignment.traceNorm {ι κ : Type*} [Fintype ι] [Fintype κ]
-    (A : Matrix ι κ ℂ) : ℝ :=
-  RCLike.re (CFC.sqrt (A.conjTranspose * A)).trace
+    [DecidableEq ι] [DecidableEq κ] (A : Matrix ι κ ℂ) : ℝ :=
+  ∑ i : Fin (Fintype.card ι), A.conjTranspose.toEuclideanLin.singularValues i
 
 /-- The elementary symmetric function of the row-side singular values, counting zeros. -/
 noncomputable def LiPoonSzeRealignment.esymmSV {ι κ : Type*} [Fintype ι] [Fintype κ]

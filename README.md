@@ -26,6 +26,28 @@ f_\ell(s)=\sum_{1\le i_1<\cdots<i_\ell\le m^2}s_{i_1}\cdots s_{i_\ell}.
 $$
 The realignment criterion places every separable density matrix in the trace-norm-constrained set. Both maxima are attained. The separable set is the convex hull of a compact set in finite dimensions, and the trace-norm constraint is closed in the compact density set. Both sets contain product states and the objective is continuous.
 
+## Source attribution
+
+Authors: Chi-Kwong Li, Yiu-Tung Poon, Nung-Sing Sze
+
+Location: A note on the realignment criterion, arXiv:1103.2499v2, Section 1, p. 4, Problem (P2), and Section 4, p. 10, unequal local dimensions.
+
+Li, Poon and Sze state P2, attribute it to Lupo, Aniello and Scardicchio, and prove equality in the equal-dimensional case in Theorem 2.4. The fixed Trureturing proof uses the covariance estimate credited to Peled, Te’eni, Carmi and Cohen and the density-matrix constructions of Li, Poon and Sze to prove the remaining strict gap, including the range near the cubic dimension threshold.
+
+Previous manuscript commit: `7aabf4e345a1c15a8a13c17861fb79bc93a56a3a`
+
+## 中文题面
+
+Li、Poon 与 Sze 在问题 (P2) 中问：“判定是否有 $\widetilde B_\ell(m,n)>B_\ell(m,n)$。”原文采用 $m\le n$ 和 $1<\ell\le m^2$ 的约定。定理 2.4 给出局部维数相等时的等式 $\widetilde B_\ell(m,m)=B_\ell(m,m)$。
+
+对任意满足 $2\le m<n$ 的自然数 $m,n$ 和满足 $2\le\ell\le m^2$ 的整数 $\ell$，是否都有
+$$
+\widetilde B_\ell(m,n)>B_\ell(m,n)\,?
+$$
+这里，$B_\ell(m,n)$ 是在 $\mathbb C^m\otimes\mathbb C^n$ 上对可分密度矩阵的重排奇异值计算 $f_\ell$ 所得的最大值。$\widetilde B_\ell(m,n)$ 是在同一空间上对重排迹范数不超过 $1$ 的所有密度矩阵计算的相应最大值。
+
+等价地，对每组这样的 $m,n,\ell$，是否存在密度矩阵 $\rho$ 和实数 $c$，使得 $\lVert R(\rho)\rVert_1\le 1$，每个可分密度矩阵 $\sigma$ 都满足 $f_\ell(s(R(\sigma)))\le c$，且 $c<f_\ell(s(R(\rho)))$？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
