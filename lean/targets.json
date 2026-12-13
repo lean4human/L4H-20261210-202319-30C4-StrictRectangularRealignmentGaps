@@ -24,6 +24,30 @@
           "value": "判定在局部维数不等时，初等对称函数界能否在每个非平凡阶数上检出满足重排迹范数约束的纠缠态。"
         }
       },
+      "review": {
+        "boundary_cases": "The order interval is empty at smaller dimension one. Equal dimensions give equality by the source theorem. Both ends of the nontrivial order interval and every larger second dimension are included.",
+        "correspondence": {
+          "conclusion": "For each such triple an admissible density matrix has an objective value strictly exceeding a uniform real upper bound on every separable state.",
+          "correspondence": "Both maxima exist by compactness and continuity. A strict gap gives a density witness attaining the constrained maximum and a bound equal to the separable maximum. Conversely, the separable maximum is at most the common bound, which is strictly below the witness value, and the witness value is at most the constrained maximum.",
+          "definitions": "Density is positive semidefinite with trace one, separability is a finite convex combination of product densities, and realignment is the block vectorization. The trace norm and multiset elementary symmetric function retain the complete row singular values.",
+          "hypotheses": "The natural local dimensions are ordered with the smaller dimension at least two and strictly below the larger one. The elementary symmetric order ranges from two through the square of the smaller dimension, inclusive.",
+          "reviewer": "site-review-swbhlAcCYHTuDmJ_FKQ742qLOi0Tr_ogeg8f3PsCjLc",
+          "scope": "The target covers every unequal-dimensional case of Problem Two. The source proves equality at equal dimensions. Problem One separately asks for the exact values of the two maxima.",
+          "source_statement": "The fixed second arXiv version of A note on the realignment criterion defines the two maxima on pages two and three, states Problem Two on page four, and identifies its unequal-dimension case in the conclusion on page ten."
+        },
+        "dependencies": "The target imports Mathlib and defines the density, separability, realignment, trace norm and objective directly. The new trace norm sums the same singular values used by the objective. The fixed prior proof supplies the strict separation and the trace norm identity used to carry its bound over to the frozen definition.",
+        "domains": "Finite complex matrices in standard product bases encode bipartite states. Each row of the realignment is a vectorized block, with the row and column cardinalities given by the squares of the two local dimensions.",
+        "evidence": {
+          "audit_sha256": "8a6404c158e5279bd851362a8005b08a5a178f03885931b6e130201a3104012b",
+          "owner_pull_request": 2,
+          "proposal_sha256": "137726d8ce8036e0c44c86215ba600e48eed054e18cc484fbdd79174a2e646bb"
+        },
+        "nonvacuity": "For example dimensions 2 and 3 admit order 2. A pure product density belongs to both feasible sets, and compactness and continuity give their attained maxima.",
+        "preparer": "site-publication-43363d9308c5a29be0ff8710114c74e5383c66bc",
+        "reviewer": "site-review-swbhlAcCYHTuDmJ_FKQ742qLOi0Tr_ogeg8f3PsCjLc",
+        "source_sha256": "51d2ba54b3039d13400da1fd247311701bca04500d31f12dafe39f6c00a6182a",
+        "target_digest": "8f8aadb2fe1282bac61facc491534e2f6550b3655ffae51e3e4c7a47efcd17e0"
+      },
       "source": {
         "authors": [
           "Chi-Kwong Li",
@@ -36,7 +60,7 @@
         "revision": "43363d9308c5a29be0ff8710114c74e5383c66bc",
         "sha256": "51d2ba54b3039d13400da1fd247311701bca04500d31f12dafe39f6c00a6182a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f8aadb2fe1282bac61facc491534e2f6550b3655ffae51e3e4c7a47efcd17e0"
     }
   }
