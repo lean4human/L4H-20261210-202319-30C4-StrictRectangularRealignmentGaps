@@ -6,8 +6,6 @@ open Matrix
 open scoped BigOperators ComplexOrder MatrixOrder
 open D5.S3.Quantum.Entanglement.Witness.RealignmentSchurBound
 open D5.S3.Quantum.Foundation.FiniteTraceDistance (traceNorm)
-open D5.S3.Quantum.Information.SLDSpectralEnergy (IsDensity)
-open D5.S3.Quantum.QuantumChannels.IptPptSquaredEquivalence (IsSeparable)
 
 /-- The CFC trace norm equals the frozen row-side singular-value sum. -/
 private theorem liPoonSzeCfcTraceNorm_eq_traceNorm {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -32,5 +30,10 @@ theorem wishpool_solution : wishpool_target_prop := by
   intro m n ℓ hm hmn hℓ hℓm
   simpa only [LiPoonSzeRealignment.IsDensity, LiPoonSzeRealignment.IsSeparable,
     LiPoonSzeRealignment.realign, LiPoonSzeRealignment.esymmSV,
-    IsDensity, IsSeparable, realign, liPoonSzeCfcTraceNorm_eq_traceNorm, esymmSV, singularVector] using
+    D5.S3.Quantum.Information.SLDSpectralEnergy.IsDensity,
+    D5.S3.Quantum.QuantumChannels.IptPptSquaredEquivalence.IsSeparable,
+    D5.S3.Quantum.Entanglement.Witness.RealignmentSchurBound.realign,
+    D5.S3.Quantum.Entanglement.Witness.RealignmentSchurBound.esymmSV,
+    D5.S3.Quantum.Entanglement.Witness.RealignmentSchurBound.singularVector,
+    liPoonSzeCfcTraceNorm_eq_traceNorm] using!
     D5.S3.Quantum.Entanglement.Witness.LiPoonSzeP2.result m n ℓ hm hmn hℓ hℓm
